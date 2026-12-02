@@ -69,9 +69,3 @@ These credentials are for local demonstrations only. Use private credentials and
 - Worker verification and welfare fields are cooperative records, not government identity checks or proof of insurance enrollment.
 - Addresses are stored as text. Location matching uses coordinates shared by the customer and worker; no address-geocoding provider is connected.
 - Forecast results outside areas with enough real booking history are cold-start estimates and should not be presented as locally validated demand.
-
-## Verify
-
-```powershell
-python -m pytest -q
-```
