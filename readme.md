@@ -2,7 +2,7 @@
 
 **Local skills. Fair work. Shared prosperity.**
 
-FixMate is an installable, mobile-first marketplace designed to help **labour cooperatives connect households and institutions with local cooperative workers**. It brings customer bookings, worker profiles, transparent matching, and cooperative administration into one application.
+FixMate is an installable marketplace designed to help **labour cooperatives connect households and institutions with local cooperative workers**. It brings customer bookings, worker profiles, transparent matching, and cooperative administration into one application.
 
 ![](app/Fixmate.png)
 
