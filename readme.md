@@ -15,28 +15,23 @@ FixMate is an installable, mobile-first marketplace designed to help **labour co
 - **Built for different locations:** Bookings, worker profiles, and forecasts use coordinates, so the workflow is not restricted to Gurugram. Actual matching still depends on verified workers covering the requested area.
 - **AI and voice help:** FixMate Helper can answer open-ended questions through an AI service; supported browsers can convert voice input to text.
 
-## Spaces and key features
+## What FixMate does
 
-- **Customer:** Browse nine service categories, create scheduled or urgent bookings, share a service location, see the assigned worker and eligible-worker count, follow booking status, review service, and view an invoice or demo payment record.
-- **Worker:** Apply with service skills, experience, certificates, rates, service location, and travel radius; manage availability and assigned jobs; view completed work and welfare records. New profiles require cooperative admin verification before receiving bookings.
-- **Co-op admin:** Review and verify worker applications, monitor bookings and service activity, forecast demand by service and coordinates, review staffing shortages, and update recruitment status.
+- **Customers** browse services, create scheduled or urgent bookings, share a location, view worker assignment and nearby eligible-worker count, track booking status, leave a review, and view an invoice or demo payment record.
+- **Workers** apply with skills, experience, certificates, rates, location, and travel radius; manage availability and assigned jobs. A cooperative admin must verify a new worker before they can receive bookings.
+- **Cooperative admins** verify worker applications, oversee bookings, inspect service-area demand, and review recruitment alerts for staffing gaps.
+
+The service is designed around labour cooperatives: it helps cooperatives make local worker supply, service demand, and assignment decisions visible to the people who organize the work.
 
 ## Data science and machine learning
 
-- **Smart allocation:** A saved scikit-learn model score is combined with an interpretable fairness score. Live requests use current worker and booking data; the model does not automatically retrain after each booking.
+- **Smart allocation:** The system first filters candidates by verification, availability, requested skill, schedule conflicts, and travel radius. It then ranks eligible candidates using a trained completion-probability score and transparent worker factors such as distance, experience, certificates, rating, and workload.
 - **Demand forecasting:** A `HistGradientBoostingRegressor` is trained on a reproducible, synthetic three-year panel and evaluated with a chronological 90-day holdout. Outside the six demo Gurugram areas, the synthetic prior is a labelled cold-start estimate.
-- **Real booking signal:** Non-cancelled requests within 6 km calibrate an area forecast after at least 10 requests spanning 28 days. This uses actual platform activity but does not retrain the forecasting model.
-- **Resume-ready honesty:** The saved allocation report shows ROC-AUC **0.670** and NDCG@5 **0.765** on its held-out dataset. These are prototype dataset metrics, not live-service accuracy or a guarantee of worker outcomes.
+- **Bilingual assistant and voice input:** The interface supports **English and Hindi**. FixMate Helper sends questions to an external AI Pipe chat-completions service.
 
 ## Technology stack
 
-- **App:** HTML, CSS, JavaScript, responsive Progressive Web App (PWA), service worker, browser geolocation, and browser speech recognition where supported.
-- **Backend:** Python, FastAPI, Pydantic, REST API, role-based access, and signed session tokens.
-- **Database:** SQLite for users, worker profiles, bookings, reviews, payment ledger records, and staffing alerts.
-- **Data science:** pandas, NumPy, scikit-learn, joblib, model evaluation, temporal validation, and workload analysis.
-- **Geospatial matching:** Latitude/longitude, Haversine distance, and worker service-radius checks.
-- **AI helper:** AI Pipe/OpenRouter-compatible chat API. Configure `AIPIPE_API_KEY` locally; never commit a real key.
-- **Quality checks:** pytest and HTTPX API workflow tests.
+ Python | Logistic Regression | Random Forest | XGBoost | Scikit-Learn | Render
 
 ## Architecture and workflow
 
@@ -75,18 +70,6 @@ flowchart LR
 | Cooperative admin | `admin@fixmate.local` | `FixMate!2026` |
 
 These credentials are for local demonstrations only. Use private credentials and a strong token secret in any shared environment.
-
-## Run locally
-
-Python 3.11 or newer is recommended.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn api:app --reload
-```
-
-Open <http://127.0.0.1:8000>. Interactive API documentation is at <http://127.0.0.1:8000/docs>. The first startup creates `fixmate.db` and trains the demonstration demand model. Install the PWA through the browser's **Install app** or **Add to Home Screen** option.
 
 ## Communication and documentation
 
