@@ -29,35 +29,21 @@ The service is designed around labour cooperatives: it helps cooperatives make l
 - **Demand forecasting:** A `HistGradientBoostingRegressor` is trained on a reproducible, synthetic three-year panel and evaluated with a chronological 90-day holdout. Outside the six demo Gurugram areas, the synthetic prior is a labelled cold-start estimate.
 - **Bilingual assistant and voice input:** The interface supports **English and Hindi**. FixMate Helper sends questions to an external AI Pipe chat-completions service.
 
+### Smart Worker Allocation
+
+Model | Accuracy | Precision | Recall | F1 | ROC-AUC | 5-fold CV ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | **0.633** | 0.667 | 0.629 | 0.647 | **0.682** | **0.661** |
+| Decision Tree | 0.606 | 0.612 | 0.726 | 0.664 | 0.628 | 0.619 |
+| Random Forest | 0.625 | 0.630 | 0.728 | 0.675 | 0.668 | 0.650 |
+| Extra Trees | 0.623 | 0.621 | **0.759** | **0.683** | 0.667 | 0.642 |
+| Gradient Boosting | 0.627 | 0.628 | 0.744 | 0.681 | 0.673 | 0.655 |
+| LightGBM | 0.618 | 0.626 | 0.712 | 0.666 | 0.670 | 0.648 |
+| XGBoost | 0.631 | 0.632 | 0.743 | **0.683** | 0.677 | 0.654
+
 ## Technology stack
 
  Python | Logistic Regression | Random Forest | XGBoost | Scikit-Learn | Render
-
-## Architecture and workflow
-
-```mermaid
-flowchart LR
-    C[Customer] --> PWA[FixMate installable app]
-    W[Worker applicant] --> PWA
-    A[Co-op admin] --> PWA
-    PWA --> API[FastAPI API and role checks]
-    API --> DB[(SQLite platform data)]
-
-    API --> ELIG[Filter workers by verification, skill, availability, schedule, and travel radius]
-    ELIG --> SCORE[Rank candidates using ML score plus explainable fairness factors]
-    SCORE --> ASSIGN[Create booking and assign the best eligible worker]
-    ASSIGN --> DB
-
-    DB --> HIST[Area booking history and worker roster]
-    HIST --> FORECAST[Service demand forecast]
-    FORECAST --> GAP[Compare forecast staffing with eligible supply]
-    GAP --> ALERT[In-app recruitment alert]
-    ALERT --> A
-    A -->|Review and verify applications| DB
-
-    PWA -->|Question or voice-to-text| HELPER[FixMate Helper]
-    HELPER --> AI[Configured AI service]
-```
 
 ## Demo accounts
 
